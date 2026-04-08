@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A beautiful, modern todo app with local storage persistence." />
+  <title>Taskflow – Your Personal Todo App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">Taskflow</span>
+        </div>
+        <p class="header-date" id="headerDate"></p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-badge" id="statBadge">
+          <span id="completedCount">0</span> / <span id="totalCount">0</span> done
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Main Card -->
+    <main class="main-card">
+
+      <!-- Input Section -->
+      <section class="input-section">
+        <div class="input-group">
+          <input
+            type="text"
+            id="todoInput"
+            class="todo-input"
+            placeholder="Add a new task…"
+            maxlength="120"
+            autocomplete="off"
+            aria-label="New task input"
+          />
+          <select id="prioritySelect" class="priority-select" aria-label="Task priority">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <button id="addBtn" class="add-btn" aria-label="Add task">
+            <span class="add-btn-icon">+</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter Tabs -->
+      <section class="filter-section">
+        <div class="filter-tabs" role="tablist" aria-label="Task filters">
+          <button class="filter-tab active" data-filter="all" role="tab" id="tab-all">All</button>
+          <button class="filter-tab" data-filter="active" role="tab" id="tab-active">Active</button>
+          <button class="filter-tab" data-filter="completed" role="tab" id="tab-completed">Completed</button>
+        </div>
+        <button class="clear-btn" id="clearCompletedBtn" aria-label="Clear completed tasks">
+          Clear done
+        </button>
+      </section>
+
+      <!-- Todo List -->
+      <section class="list-section" aria-live="polite">
+        <ul class="todo-list" id="todoList" role="list"></ul>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">🎯</div>
+          <p class="empty-title">All clear!</p>
+          <p class="empty-sub">Add a task above to get started.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Double-click a task to edit it &nbsp;·&nbsp; Drag to reorder</p>
+    </footer>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modalOverlay" hidden aria-modal="true" role="dialog" aria-label="Edit task">
+    <div class="modal">
+      <h2 class="modal-title">Edit Task</h2>
+      <input type="text" id="editInput" class="modal-input" maxlength="120" aria-label="Edit task text" />
+      <div class="modal-actions">
+        <button id="modalCancel" class="modal-btn modal-btn--cancel">Cancel</button>
+        <button id="modalSave" class="modal-btn modal-btn--save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
